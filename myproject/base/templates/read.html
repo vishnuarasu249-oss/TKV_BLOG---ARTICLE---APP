@@ -1,0 +1,15 @@
+{% extends 'index.html' %}
+
+{% block content %}
+    <h2>{{ article.title }}</h2>
+    <p><strong>Author:</strong> {{ article.user.username }}</p>
+    <p><strong>Date:</strong> {{ article.created_at }}</p>
+    
+    {% if article.image %}
+        <img src="{{ article.image.url }}" alt="{{ article.title }}" width="250px">
+    {% endif %}
+    
+    <p>{{ article.description }}</p>
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+{% endblock %}

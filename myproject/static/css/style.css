@@ -1,0 +1,544 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap");
+
+/* =====================================================
+   1. VARIABLES (page palette + navbar palette)
+   ===================================================== */
+:root {
+  /* Page palette */
+  --ink: #0d0a26;          /* deep midnight */
+  --ink-2: #1a1446;        /* panel base */
+  --violet: #7c3aed;
+  --violet-edge: #4c1d95;  /* 3D button edge */
+  --pink: #f43f9e;
+  --cyan: #22d3ee;
+  --cyan-edge: #0e7490;
+  --coral: #fb5a6b;
+  --coral-edge: #9f1239;
+  --text: #eef0ff;
+  --muted: #a5a8d6;
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-line: rgba(255, 255, 255, 0.16);
+  --radius: 18px;
+
+  /* Navbar palette */
+  --nav-bg-1: #1e293b;
+  --nav-bg-2: #0f172a;
+  --nav-text: #e2e8f0;
+  --nav-accent: #38bdf8;
+  --nav-accent-dark: #0284c7;
+  --btn-face: #334155;
+  --btn-side: #1e293b;
+}
+
+/* =====================================================
+   2. BASE
+   ===================================================== */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* Background: deep gradient + floating glow orbs */
+body {
+  margin: 0;
+  padding: 0 18px 60px;
+  min-height: 100vh;
+  font-family: "DM Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.65;
+  background: linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 55%, #2a0f4d 100%) fixed;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+body::before {
+  width: 420px; height: 420px;
+  top: -120px; left: -100px;
+  background: var(--violet);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 380px; height: 380px;
+  bottom: -120px; right: -80px;
+  background: var(--cyan);
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  to { transform: translate(60px, 40px) scale(1.15); }
+}
+
+/* Page content width */
+body > * {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =====================================================
+   3. TYPOGRAPHY
+   ===================================================== */
+h2, h3, h4 {
+  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  line-height: 1.25;
+  margin: 28px 0 14px;
+}
+
+h2 {
+  font-size: 2.3rem;
+  text-align: center;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+}
+
+h3 { font-size: 1.45rem; text-align: center; color: #fff; }
+h4 { font-size: 1.3rem; color: var(--cyan); }
+
+p { margin: 8px 0; color: var(--text); }
+small { color: var(--muted); }
+em { color: var(--muted); }
+strong { color: #fff; }
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-line), transparent);
+  margin: 30px 0;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+a:hover { color: var(--pink); }
+
+/* =====================================================
+   4. 3D NAVBAR (.navbar / .nav-brand / .nav-links)
+   ===================================================== */
+
+/* Bar: raised slab with a thick lower edge */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: none;            /* full width, ignore the 860px page limit */
+  margin: 0 -18px 10px;       /* cancel the body's side padding */
+  padding: 14px 32px;
+  background: linear-gradient(180deg, var(--nav-bg-1), var(--nav-bg-2));
+  border-bottom: 4px solid #020617;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 6px 0 #0b1220,
+    0 14px 24px rgba(0, 0, 0, 0.45);
+  perspective: 900px;
+}
+
+/* Brand: extruded 3D text */
+.nav-brand a {
+  display: inline-block;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-shadow:
+    1px 1px 0 #0ea5e9,
+    2px 2px 0 #0284c7,
+    3px 3px 0 #0369a1,
+    4px 4px 0 #075985,
+    5px 5px 10px rgba(0, 0, 0, 0.6);
+  transform: rotateX(8deg) rotateY(-8deg);
+  transition: transform 0.4s ease, text-shadow 0.4s ease;
+}
+
+.nav-brand a:hover {
+  color: #fff;
+  transform: rotateX(0deg) rotateY(8deg) translateZ(10px);
+  text-shadow:
+    -1px 1px 0 #0ea5e9,
+    -2px 2px 0 #0284c7,
+    -3px 3px 0 #0369a1,
+    -4px 4px 0 #075985,
+    -5px 5px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Links: chunky 3D keys */
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 700px;
+  transform-style: preserve-3d;
+}
+
+.nav-links li {
+  transform-style: preserve-3d;
+}
+
+.nav-links a {
+  display: block;
+  padding: 9px 18px;
+  color: var(--nav-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--btn-face);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 0 var(--btn-side),
+    0 8px 12px rgba(0, 0, 0, 0.45);
+  transform: translateZ(0) rotateX(0deg);
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background 0.2s ease, color 0.2s ease;
+}
+
+/* Hover: lift toward the viewer and tilt */
+.nav-links a:hover {
+  color: #fff;
+  background: linear-gradient(180deg, #475569, var(--btn-face));
+  transform: translateY(-4px) translateZ(20px) rotateX(-14deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 0 var(--btn-side),
+    0 16px 20px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+/* Press: push the key down */
+.nav-links a:active {
+  transform: translateY(3px) translateZ(0) rotateX(0deg);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 1px 0 var(--btn-side),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Last link (Register / Logout): accent 3D button */
+.nav-links li:last-child a {
+  color: #082f49;
+  background: linear-gradient(180deg, #7dd3fc, var(--nav-accent));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 0 var(--nav-accent-dark),
+    0 8px 12px rgba(0, 0, 0, 0.45);
+}
+
+.nav-links li:last-child a:hover {
+  color: #fff;
+  background: linear-gradient(180deg, var(--nav-accent), #0ea5e9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 8px 0 var(--nav-accent-dark),
+    0 16px 20px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(56, 189, 248, 0.6);
+}
+
+.nav-links li:last-child a:active {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 1px 0 var(--nav-accent-dark);
+}
+
+/* Fallback glass bar for plain <nav> / <header> that is NOT .navbar */
+body > nav:not(.navbar),
+body > header:not(.navbar) {
+  max-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  margin: 0 -18px 10px;
+  background: rgba(13, 10, 38, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+nav:not(.navbar) a,
+header:not(.navbar) a { color: var(--text); }
+
+nav:not(.navbar) a:hover,
+header:not(.navbar) a:hover { color: var(--cyan); }
+
+/* =====================================================
+   5. GLASS 3D FORM PANELS
+   ===================================================== */
+center { display: block; }
+
+form {
+  max-width: 470px;
+  margin: 24px auto;
+  padding: 30px;
+  text-align: left;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    0 8px 0 -2px rgba(124, 58, 237, 0.25);   /* thickness under the panel */
+  transform: perspective(1000px) rotateX(3deg);
+  transform-origin: top center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+form:hover,
+form:focus-within {
+  transform: perspective(1000px) rotateX(0deg) translateY(-4px);
+}
+
+form div { margin-bottom: 4px; }
+
+label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--glass-line);
+  border-radius: 10px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45);   /* pressed-in look */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea { resize: vertical; }
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.45),
+    0 0 0 3px rgba(34, 211, 238, 0.3);
+}
+
+input::placeholder,
+textarea::placeholder { color: #6f73a8; }
+
+input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px dashed var(--glass-line);
+  border-radius: 10px;
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 14px;
+  color: #fff;
+  font-weight: 700;
+  background: var(--violet);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   6. 3D KEYCAP BUTTONS
+   ===================================================== */
+button,
+input[type="submit"] {
+  width: 100%;
+  padding: 13px 20px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--violet), var(--pink));
+  border: none;
+  border-radius: 12px;
+  box-shadow:
+    0 6px 0 var(--violet-edge),
+    0 14px 24px rgba(124, 58, 237, 0.45);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.2s;
+}
+
+button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+button:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 var(--violet-edge),
+    0 4px 10px rgba(124, 58, 237, 0.4);
+}
+
+/* =====================================================
+   7. BLOG CARDS (the inline-styled div)
+   ===================================================== */
+div[style*="margin-bottom: 25px"] {
+  margin-bottom: 30px !important;
+  padding: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-left: 5px solid var(--cyan);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 20px 40px -10px rgba(0, 0, 0, 0.55);
+  transform: perspective(1000px) rotateX(0) rotateY(0);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s;
+}
+
+div[style*="margin-bottom: 25px"]:hover {
+  border-left-color: var(--pink);
+  transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateY(-8px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 35px 60px -12px rgba(124, 58, 237, 0.55);
+}
+
+/* The cards separate posts, so hide the <hr> that follows them */
+div[style*="margin-bottom: 25px"] + hr { display: none; }
+
+/* =====================================================
+   8. IMAGES
+   ===================================================== */
+img {
+  max-width: 100%;
+  height: auto;
+  margin: 14px 0;
+  border-radius: 14px;
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 18px 30px -8px rgba(0, 0, 0, 0.65);
+  transform: perspective(700px) rotateY(-6deg);
+  transition: transform 0.4s ease;
+}
+
+img:hover { transform: perspective(700px) rotateY(0deg) scale(1.04); }
+
+/* =====================================================
+   9. READ / DELETE LINKS AS 3D BUTTONS
+      (excluded from navbar links so they never clash)
+   ===================================================== */
+a[href*="read"]:not(.nav-links *),
+a[href*="delete"]:not(.nav-links *) {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 18px;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+a[href*="read"]:not(.nav-links *) {
+  background: linear-gradient(135deg, var(--cyan), #3b82f6);
+  box-shadow: 0 5px 0 var(--cyan-edge), 0 10px 18px rgba(34, 211, 238, 0.3);
+}
+
+a[href*="delete"]:not(.nav-links *) {
+  background: linear-gradient(135deg, var(--coral), #e11d48);
+  box-shadow: 0 5px 0 var(--coral-edge), 0 10px 18px rgba(251, 90, 107, 0.3);
+}
+
+a[href*="read"]:not(.nav-links *):hover,
+a[href*="delete"]:not(.nav-links *):hover { color: #fff; transform: translateY(-2px); }
+
+a[href*="read"]:not(.nav-links *):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--cyan-edge); }
+a[href*="delete"]:not(.nav-links *):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--coral-edge); }
+
+/* =====================================================
+   10. PROFILE PAGE
+   ===================================================== */
+center > h2 + p { margin-top: 18px; }
+
+/* =====================================================
+   11. ACCESSIBILITY
+   ===================================================== */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nav-brand a:hover,
+  .nav-links a:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================
+   12. RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 18px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  h2 { font-size: 1.7rem; }
+  form { padding: 22px; transform: none; }
+  div[style*="margin-bottom: 25px"] { padding: 18px; }
+  div[style*="margin-bottom: 25px"]:hover { transform: translateY(-4px); }
+}

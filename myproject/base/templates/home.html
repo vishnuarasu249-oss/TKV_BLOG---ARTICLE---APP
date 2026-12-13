@@ -1,0 +1,54 @@
+{% extends 'index.html' %}
+
+{% block content %}
+    <h2>BlogProject Dashboard</h2>
+
+    {% if user.is_authenticated %}
+        <h3>Add New Article</h3>
+        <form method="POST" enctype="multipart/form-data" action="{% url 'home' %}">
+            {% csrf_token %}
+            <div>
+                <label>Title:</label><br>
+                <input type="text" name="title" required>
+            </div>
+            <br>
+            <div>
+                <label>Description:</label><br>
+                <textarea name="description" rows="5" cols="45" required></textarea>
+            </div>
+            <br>
+            <div>
+                <label>Image:</label><br>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <br>
+            <button type="submit">Create Blog</button>
+        </form>
+<!-- # -------------------------------------------------------------------------------------------------- -->
+        <hr>
+
+        <h3>Your Blogs ({{ articles.count }})</h3>
+        {% if articles %}
+            {% for article in articles %}
+                <div style="margin-bottom: 25px;">
+                    <h4>{{ article.title }}</h4>
+                    <p>{{ article.description }}</p>
+                    {% if article.image %}
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}" width="250px">
+                    {% else %}
+                        <p><em>No image uploaded</em></p>
+                    {% endif %}
+                    <br>
+                    <small>Uploaded at: {{ article.created_at }}</small><br>
+                    <a href="{% url 'read' article.id %}">Read</a> | 
+                    <a href="{% url 'delete_article' article.id %}">Delete</a>
+                </div>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>You have not uploaded any Blogs yet.</p>
+        {% endif %}
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Register</a> to add and see your personal Blogs.</p>
+    {% endif %}
+{% endblock %}
